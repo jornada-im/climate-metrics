@@ -8,7 +8,8 @@ from_edi <- function(pkgid, rrev, scope='knb-lter-jrn', skip=0){
     report <- read_data_package(paste(scope, pkgid, revnum, sep='.'))
     data_ents <- report[grepl('/data/', report)]
     if(length(data_ents) < 2){
-        df <- read_csv(data_ents, skip=skip)
+        df <- read_csv(data_ents, skip=skip,
+                       na=c('.','NaN', 'NA', 'NULL'))
         return(df)
         }
     else{
